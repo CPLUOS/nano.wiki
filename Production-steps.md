@@ -1,7 +1,7 @@
 # Production steps
 
 ## run2_2016v4
-`
+setting up production environment
 `scram p -n nanoAOD CMSSW CMSSW_9_4_6_patch1`
 `cd nanoAOD/src`
 `cmsenv`
@@ -13,4 +13,4 @@
 
 `submitCrab.py -p run2_2016MC_NANO.py -n run2_2016v4 -s`
 `submitCrab.py -p run2_2016RD_NANO.py -n run2_2016v4 -s`
-`
+
