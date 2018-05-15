@@ -1,6 +1,4 @@
-# Production steps
-
-## run2_2016v4
+# run2_2016v4
 setting up production environment
 ```
 scram p -n nanoAOD CMSSW CMSSW_9_4_6_patch1
