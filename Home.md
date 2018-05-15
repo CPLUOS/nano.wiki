@@ -12,3 +12,5 @@ scram b -j 20
 getDatasetInfo run2_2016v4
 ```
 getDatasetInfo will get the data set information from the google doc and save it into `nano/nanoAOD/data/dataset/dataset.json`
+
+For more info on [NanoAOD](https://twiki.cern.ch/twiki/bin/view/CMSPublic/WorkBookNanoAOD) and [miniAOD](https://twiki.cern.ch/twiki/bin/view/CMSPublic/WorkBookMiniAOD).
