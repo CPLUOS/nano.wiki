@@ -2,3 +2,13 @@ Welcome to the nano wiki!
 
 [Production samples](https://docs.google.com/spreadsheets/d/12kLmQfZEH1R9VWt452IOHV9wUKPdJ8VnMnDIHweltA4/edit#gid=843768870)
 
+quick start
+```
+scram p -n nanoAOD CMSSW CMSSW_9_4_6_patch1
+cd nanoAOD/src
+cmsenv
+git clone git@github.com:CPLUOS/nano.git
+scram b -j 20
+getDatasetInfo run2_2016v4
+```
+getDatasetInfo will get the data set information from the google doc and save it into `nano/nanoAOD/data/dataset/dataset.json`
