@@ -1,5 +1,5 @@
 # run2_2016v4
-setting up production environment
+Recipe used for production run2_2016v4
 ```
 scram p -n nanoAOD CMSSW CMSSW_9_4_6_patch1
 cd nanoAOD/src
