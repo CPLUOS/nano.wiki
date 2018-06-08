@@ -11,6 +11,9 @@ git clone https://github.com/cms-nanoAOD/nanoAOD-tools.git PhysicsTools/NanoAODT
 git clone git@github.com:CPLUOS/nano.git 
 scram b -j 20
 
+wget https://github.com/cms-jet/JECDatabase/raw/master/SQLiteFiles/Summer16_07Aug2017All_V10_DATA.db -P nano/nanoAOD/data/jec/
+wget https://github.com/cms-jet/JECDatabase/raw/master/SQLiteFiles/Summer16_07Aug2017_V10_MC.db -P nano/nanoAOD/data/jec/
+
 cd nano/nanoAOD/prod
 getDatasetInfo
 
