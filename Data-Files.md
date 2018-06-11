@@ -19,5 +19,5 @@ https://cms-service-dqm.web.cern.ch/cms-service-dqm/CAF/certification/Collisions
 ### To Obtain these files 
 
 wget https://github.com/CPLUOS/nanoData/archive/master.zip   
-unzip master.zip
+unzip master.zip                
 cp -rf nanoData-master/* $CMSSW_BASE/src/nano/analysis/data/
