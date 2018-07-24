@@ -4,7 +4,7 @@ Welcome to the nano wiki!
 
 quick start
 ```
-scram p -n nanoAOD CMSSW CMSSW_9_4_6_patch1
+scram p -n nanoAOD CMSSW CMSSW_9_4_9
 cd nanoAOD/src
 cmsenv
 git clone git@github.com:CPLUOS/nano.git
