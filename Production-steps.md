@@ -33,6 +33,6 @@ scram b -j 20
 cd nano/nanoAOD/prod
 getDatasetInfo
 
-submitCrab.py -p run2_2016MC_NANO.py -n run2_2016v4 -s
-submitCrab.py -p run2_2016RD_NANO.py -n run2_2016v4 -s
+./submitCrab.py -p run2_2016MC_NANO.py -n run2_2016v4 -s
+./submitCrab.py -p run2_2016RD_NANO.py -n run2_2016v4 -s
 ```
