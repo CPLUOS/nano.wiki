@@ -17,8 +17,8 @@ wget https://github.com/cms-jet/JECDatabase/raw/master/SQLiteFiles/Summer16_07Au
 cd nano/nanoAOD/prod
 getDatasetInfo
 
-submitCrab.py -p run2_2016MC_NANO.py -n run2_2016v5 -s
-submitCrab.py -p run2_2016RD_NANO.py -n run2_2016v5 -s
+./submitCrab.py -p run2_2016MC_NANO.py -n run2_2016v5 -s
+./submitCrab.py -p run2_2016RD_NANO.py -n run2_2016v5 -s
 ```
 
 # run2_2016v4
