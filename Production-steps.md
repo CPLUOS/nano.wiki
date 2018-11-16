@@ -14,8 +14,8 @@ scram b -j 20
 wget https://github.com/cms-jet/JECDatabase/raw/master/SQLiteFiles/Summer16_07Aug2017All_V10_DATA.db -P nano/nanoAOD/data/jec/
 wget https://github.com/cms-jet/JECDatabase/raw/master/SQLiteFiles/Summer16_07Aug2017_V10_MC.db -P nano/nanoAOD/data/jec/
 
-wget https://raw.githubusercontent.com/cms-jet/JRDatabase/master/textFiles/Summer16_25nsV1_MC/Summer16_25nsV1_MC_PtResolution_AK4PFchs.txt -P nano/nanoAOD/data/jer
-wget https://raw.githubusercontent.com/cms-jet/JRDatabase/master/textFiles/Summer16_25nsV1_MC/Summer16_25nsV1_MC_SF_AK4PFchs.txt -P $CMSSW_BASE/src/nano/nanoAOD/data/jer
+wget https://github.com/cms-jet/JRDatabase/raw/master/textFiles/Summer16_25nsV1_MC/Summer16_25nsV1_MC_PtResolution_AK4PFchs.txt -P nano/nanoAOD/data/jer
+wget https://github.com/cms-jet/JRDatabase/raw/master/textFiles/Summer16_25nsV1_MC/Summer16_25nsV1_MC_SF_AK4PFchs.txt -P nano/nanoAOD/data/jer
 
 cd nano/nanoAOD/prod
 getDatasetInfo
