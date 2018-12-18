@@ -103,4 +103,41 @@ CH_MUMU and CH_MUEL are calculated, also.
 
 
 # BTagCalibration
+`CSVv2_Moriond_B_H.csv` is used into BTagCalibration,<br>
+There are `BTagCalibrationReader(OperatingPoint = LOOSE,MEDIUM,TIGHT , sysType = "central", "up", "down")` <br>
+and `eval_auto_bounds(sysType, JetFlavor, eta, pt, dicrimination=CSVv2)`.
 
+declare, in the nanoBase.cc
+```
+string csvFileName = "CSVv2_Moriond17_B_H.csv";
+std::string csvFile = env+"/src/nano/analysis/data/btagSF/"+csvFileName;
+BTagCalibration calib("csvv2", csvFile);
+m_btagSF = BTagCalibrationReader(BTagEntry::OP_MEDIUM, "central");
+m_btagSF.load(calib, BTagEntry::FLAV_B, "comb");
+```
+
+calculate, in the topObjectSelection.cc
+```
+double csvWgtHF = 1.0, csvWgtLF = 1.0, csvWgtC = 1.0, csvWgtTotal = 1.0;
+#in the jet selection loop,
+if (abs(Jet_hadronFlavour[i]) == 5) {
+    JF = BTagEntry::FLAV_B;
+    double iCSVWgtHF = m_btagSF.eval_auto_bounds("central", JF, abs(Jet_eta[i]), Jet_pt[i], Jet_btagCSVV2[i]);
+    if (iCSVWgtHF != 0) csvWgtHF *= iCSVWgtHF;
+}
+else if (abs(Jet_hadronFlavour[i]) == 4) {
+    JF = BTagEntry::FLAV_C;
+    double iCSVWgtC = m_btagSF.eval_auto_bounds("central", JF, abs(Jet_eta[i]), Jet_pt[i], Jet_btagCSVV2[i]);
+    if (iCSVWgtC != 0) csvWgtC *= iCSVWgtC;
+}
+else {
+    JF = BTagEntry::FLAV_USDG;
+    double iCSVWgtLF = m_btagSF.eval_auto_bounds("central", JF, abs(Jet_eta[i]), Jet_pt[i], Jet_btagCSVV2[i]);
+    if (iCSVWgtLF != 0) csvWgtLF *= iCSVWgtLF;
+}
+
+csvWgtTotal = csvWgtHF * csvWgtC * csvWgtLF;
+
+#this is btagweight which we use
+b_btagweight = csvWgtTotal;
+```
