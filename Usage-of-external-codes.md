@@ -58,11 +58,16 @@ On the other hand, `minBiasXsec` is the measured cross section of MinBias events
 # TopTriggerSF
 In the interface
 <br>
-There is `computeTrigSF(lepton1, lepton2, direction = central:0 or up:1 or down:-1)`.
+There is `computeTrigSF(lepton1, lepton2, direction = central:0 or up:1 or down:-1)`
+<br>
 we enter lepton1 and lepton 2 to the computeTrigSF,
+<br>
 sumId will be checked like this `abs(lepton1.PdgCode()) + abs(lepton2.PdgCode())`
-11+11 = ee channel, 13+13 = mumu channel, else = emu channel.
+<br>
+11+11 = ee channel, 13+13 = mumu channel, else = emu channel. 
+<br>
 aeta1 = abs(lepton1.Eta()), aeta2 = abs(lepton2.Eta())
+<br>
 and then, return lepton trigger weight for each Eta.
 ```
 if ( channel == CH_ELEL ) {
