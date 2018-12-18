@@ -56,6 +56,42 @@ On the other hand, `minBiasXsec` is the measured cross section of MinBias events
 
 
 # TopTriggerSF
+In the interface, There is `computeTrigSF(lepton1, lepton2, direction = central:0 or up:1 or down:-1)`
+we enter lepton1 and lepton 2 to the computeTrigSF,
+sumId will be checked like this way, `abs(lepton1.PdgCode()) + abs(lepton2.PdgCode())`
+11+11 = ee channel, 13+13 = mumu channel, else = emu channel.
+aeta1 = abs(lepton1.Eta()), aeta2 = abs(lepton2.Eta())
+and then, return lepton trigger weight for each Eta.
+```
+if ( channel == CH_ELEL ) {
+    if ( aeta1 < 0.3 ) {
+      if      ( aeta2 < 0.3 ) return 0.965 + direction*0.010;
+      else if ( aeta2 < 0.6 ) return 0.989 + 0.5*direction*0.007;
+      else if ( aeta2 < 1.2 ) return 1.003 + 0.5*direction*0.004;
+      else if ( aeta2 < 1.7 ) return 0.990 + 0.5*direction*0.010;
+      else if ( aeta2 < 2.4 ) return 0.997 + 0.5*direction*0.011;
+    }
+    else if ( aeta1 < 0.6 ) {
+      if      ( aeta2 < 0.3 ) return 0.981 + direction*0.007;
+      else if ( aeta2 < 0.6 ) return 0.972 + 0.5*direction*0.009;
+      else if ( aeta2 < 1.2 ) return 0.990 + 0.5*direction*0.005;
+      else if ( aeta2 < 1.7 ) return 1.000 + 0.5*direction*0.007;
+      else if ( aeta2 < 2.4 ) return 0.997 + 0.5*direction*0.011;
+    }
+
+...
+
+    else if ( aeta1 < 2.4 ) {
+      if      ( aeta2 < 0.3 ) return 1.005 + direction*0.013;
+      else if ( aeta2 < 0.6 ) return 0.995 + 0.5*direction*0.016;
+      else if ( aeta2 < 1.2 ) return 0.989 + 0.5*direction*0.011;
+      else if ( aeta2 < 1.7 ) return 0.985 + 0.5*direction*0.018;
+      else if ( aeta2 < 2.4 ) return 0.996 + 0.5*direction*0.014;
+    }
+  }
+
+CH_MUMU and CH_MUEL are calculated, also.
+```
 
 
 
