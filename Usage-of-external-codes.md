@@ -67,7 +67,7 @@ sumId will be checked like this `abs(lepton1.PdgCode()) + abs(lepton2.PdgCode())
 11+11 = ee channel, 13+13 = mumu channel, else = emu channel. 
 <br>
 aeta1 = abs(lepton1.Eta()), aeta2 = abs(lepton2.Eta())
-<br>
+<br><br>
 and then, return lepton trigger weight for each Eta.
 ```
 if ( channel == CH_ELEL ) {
