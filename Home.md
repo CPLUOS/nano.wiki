@@ -2,6 +2,12 @@ Welcome to the nano wiki!
 
 [Production samples](https://docs.google.com/spreadsheets/d/12kLmQfZEH1R9VWt452IOHV9wUKPdJ8VnMnDIHweltA4/edit#gid=843768870)
 
+
+if you are begginer of CMSSW, do this command firstly.
+```
+source /cvmfs/cms.cern.ch/cmsset_default.sh 
+```
+
 quick start
 ```
 scram p -n nanoAOD CMSSW CMSSW_9_4_9
