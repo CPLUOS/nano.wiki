@@ -60,7 +60,7 @@ In the interface
 <br>
 There is `computeTrigSF(lepton1, lepton2, direction = central:0 or up:1 or down:-1)`
 <br>
-we enter lepton1 and lepton 2 to the computeTrigSF,
+we select an lepton1 and an lepton 2 to the computeTrigSF,
 <br>
 sumId will be checked like this `abs(lepton1.PdgCode()) + abs(lepton2.PdgCode())`
 <br>
