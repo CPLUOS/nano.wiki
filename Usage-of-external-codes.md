@@ -116,7 +116,9 @@ m_btagSF = BTagCalibrationReader(BTagEntry::OP_MEDIUM, "central");
 m_btagSF.load(calib, BTagEntry::FLAV_B, "comb");
 ```
 
-calculate, in the topObjectSelection.cc
+calculate, in the topObjectSelection.cc<br>
+btagweight will be calculated after considering b, c and usdg.
+
 ```
 double csvWgtHF = 1.0, csvWgtLF = 1.0, csvWgtC = 1.0, csvWgtTotal = 1.0;
 #in the jet selection loop,
